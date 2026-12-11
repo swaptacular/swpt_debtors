@@ -189,7 +189,9 @@ class Configuration(metaclass=MetaEnvReader):
     OAUTH2_SUPERVISOR_USERNAME = "debtors-supervisor"
 
     SQLALCHEMY_DATABASE_URI = ""
-    SQLALCHEMY_ENGINE_OPTIONS: _parse_dict = _parse_dict('{"pool_size": 0}')
+    SQLALCHEMY_ENGINE_OPTIONS: _parse_dict = _parse_dict(
+        '{"pool_size": 0, "pool_pre_ping": true}'
+    )
     SQLALCHEMY_TRACK_MODIFICATIONS = False
     SQLALCHEMY_ECHO = False
 
